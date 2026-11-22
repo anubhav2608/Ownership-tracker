@@ -881,7 +881,7 @@ export function parseDocument(
       reviewReasons.push(
         cancelled
           ? "No refund amount found: enter it if you were charged, or leave 0 (cash on delivery)."
-          : "No refund yet: apply this now, and forward the refund email when the money comes back.",
+          : "No refund yet: apply this now, and upload the refund email when the money comes back.",
       );
     }
     if (fields.orderRef?.value === null) reviewReasons.push("No order number found: choose the purchase it's for.");

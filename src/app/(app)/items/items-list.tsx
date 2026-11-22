@@ -171,7 +171,7 @@ export function ItemsList({
           <EmptyCta
             icon={<Boxes />}
             title="No items yet"
-            description="Items appear here when you upload an invoice, forward a receipt or enter a purchase."
+            description="Items appear here when you upload an invoice or enter a purchase."
           />
         ) : visible.length === 0 ? (
           <Empty className="py-12">

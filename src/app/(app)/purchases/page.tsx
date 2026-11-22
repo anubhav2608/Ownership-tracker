@@ -100,7 +100,7 @@ async function PurchasesContent({ searchParams }: Pick<PageProps<"/purchases">, 
             <EmptyCta
               icon={<Receipt />}
               title="No returns or cancellations"
-              description="Mark items returned or cancelled from their purchase, or forward the refund email."
+              description="Mark items returned or cancelled from their purchase, or upload the refund email."
             />
           ) : (
             <ReturnsList entries={returns} />
@@ -117,7 +117,7 @@ async function PurchasesContent({ searchParams }: Pick<PageProps<"/purchases">, 
                   ? `No ${type === "items" ? "item orders" : "services"} yet`
                   : "No purchases yet"
             }
-            description="Upload an invoice or service bill, forward an order email or enter a purchase manually."
+            description="Upload an invoice or service bill, or enter a purchase manually."
           />
         </Card>
       ) : (

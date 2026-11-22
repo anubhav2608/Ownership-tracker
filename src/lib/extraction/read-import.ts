@@ -177,7 +177,7 @@ async function review(db: Db, userId: string, x: Extraction, text: string): Prom
       };
     }
     if (x.update) {
-      reviewReasons.unshift("This is a shipping update. If you have the order confirmation, forward that instead: it has more detail.");
+      reviewReasons.unshift("This is a shipping update. If you have the order confirmation, upload that instead: it has more detail.");
     }
     if (existing) {
       reviewReasons.unshift(

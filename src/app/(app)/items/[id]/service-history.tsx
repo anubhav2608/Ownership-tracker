@@ -35,7 +35,7 @@ export function ServiceHistory({
   itemId,
   showOdometer,
   title = "Service history",
-  emptyText = "Add repairs, servicing and installations, or forward the service receipt.",
+  emptyText = "Add repairs, servicing and installations, or upload the service receipt.",
   itemNames,
 }: {
   initial: ServiceEvent[];

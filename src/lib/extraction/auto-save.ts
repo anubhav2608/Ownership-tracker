@@ -17,12 +17,12 @@ const MATCH_GAP = 0.15;
 /**
  * Review notes that are information, not a problem to resolve: hard-to-read values
  * (already counted in the accuracy), fees explained by other invoices in the PDF,
- * details filled in from the email, a service that matches none of the user's items.
- * Any other note (a likely duplicate, a shipping update, totals that don't add up,
+ * details filled in from the email, a shipping update (saved as it was read; an order confirmation uploaded later replaces it), a service that matches none of the user's items.
+ * Any other note (a likely duplicate, totals that don't add up,
  * two readings that differ, something missing) keeps the invoice for review.
  */
 const NOTE =
-  /^(Some values were hard to read|The items come to|This PDF holds \d+ invoices|The total includes Urban Company's fees|Some details were filled in from the email|Not matched to an item you own)/;
+  /^(Some values were hard to read|The items come to|This PDF holds \d+ invoices|The total includes Urban Company's fees|Some details were filled in from the email|Not matched to an item you own|This is a shipping update)/;
 
 const onlyNotes = (reasons: string[] = []) => reasons.every((r) => NOTE.test(r));
 

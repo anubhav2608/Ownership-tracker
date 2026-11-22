@@ -291,7 +291,7 @@ async function DashboardContent() {
       >
         {recentReturns.length === 0 ? (
           <p className="px-5 py-6 text-sm text-muted-foreground">
-            Nothing returned or cancelled. Use Return or cancel on a purchase, or forward the cancellation or refund email.
+            Nothing returned or cancelled. Use Return or cancel on a purchase, or upload the cancellation or refund email.
           </p>
         ) : (
           <ReturnsList entries={recentReturns} />

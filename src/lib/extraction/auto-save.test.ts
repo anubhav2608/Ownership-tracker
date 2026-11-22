@@ -109,7 +109,11 @@ describe("saving a purchase without a check", () => {
   });
 
   it("isn't held back by notes that are only information", () => {
-    const reasons = ["Some values were hard to read. Check the highlighted fields.", "Some details were filled in from the email around the attachment."];
+    const reasons = [
+      "Some values were hard to read. Check the highlighted fields.",
+      "Some details were filled in from the email around the attachment.",
+      "This is a shipping update. If you have the order confirmation, upload that instead: it has more detail.",
+    ];
     expect(purchaseAutoSave(purchaseOutcome({ reasons, confidence: 0.7 }))).not.toBeNull();
   });
 
@@ -117,7 +121,6 @@ describe("saving a purchase without a check", () => {
     for (const reason of [
       "You already have this purchase from Croma (same order number). Saving will ask whether to replace it.",
       "Items don't add up to the total. Check for shipping, fees, discounts or a misread price.",
-      "This is a shipping update. If you have the order confirmation, forward that instead: it has more detail.",
     ]) {
       expect(purchaseAutoSave(purchaseOutcome({ reasons: [reason] }))).toBeNull();
     }

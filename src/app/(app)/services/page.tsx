@@ -44,7 +44,7 @@ async function ServicesContent({
         initial={events}
         showOdometer={false}
         title="All services"
-        emptyText="Repairs, servicing and home services show up here: forward or upload the receipt, or add one."
+        emptyText="Repairs, servicing and home services show up here: upload the receipt, or add one."
         itemNames={Object.fromEntries(items.map((i) => [i.id, i.name]))}
       />
     </>

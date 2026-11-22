@@ -52,7 +52,7 @@ async function ReturnsContent({ searchParams }: Pick<PageProps<"/returns">, "sea
           <EmptyCta
             icon={<RotateCcw />}
             title={isFiltered(filter) ? "None for these filters" : "No returns or cancellations"}
-            description="Mark items returned or cancelled from their purchase, or upload or forward the refund email."
+            description="Mark items returned or cancelled from their purchase, or upload the refund email."
           />
         ) : (
           <ReturnsList entries={entries} />
