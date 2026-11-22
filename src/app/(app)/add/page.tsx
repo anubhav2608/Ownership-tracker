@@ -45,7 +45,6 @@ async function AddContent({ searchParams }: Pick<PageProps<"/add">, "searchParam
       initialTab={initial}
       fromImport={fromImport}
       userId={user.id}
-      demo={user.demo}
       items={items
         .filter((i) => i.status === "owned")
         .map((i) => ({ id: i.id, name: i.name, isVehicle: i.category === "Vehicle" }))}

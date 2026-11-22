@@ -1,5 +1,6 @@
 "use server";
 
+import { mimeAllowed, PHOTOS_NOTE } from "@/lib/upload-types";
 import { refresh } from "next/cache";
 import { z } from "zod";
 import {
@@ -43,10 +44,10 @@ export async function registerUpload(input: z.input<typeof uploadSchema>): Promi
     return { ok: false, reason: "invalid", message: "Please sign in again." };
   }
 
-  // The demo takes PDFs and saved emails only (photos are for the paid version).
-  if (auth?.claims.is_anonymous && !(mimeType === "application/pdf" || mimeType === "message/rfc822")) {
+  // PDFs and saved emails only (photos are for the paid version).
+  if (!mimeAllowed(mimeType)) {
     await supabase.storage.from("documents").remove([path]);
-    return { ok: false, reason: "invalid", message: "Photos (JPEG, PNG) are available with the paid version of the app only." };
+    return { ok: false, reason: "invalid", message: `Only PDF or .eml email files. ${PHOTOS_NOTE ?? ""}`.trim() };
   }
 
   const removeUpload = () => supabase.storage.from("documents").remove([path]);

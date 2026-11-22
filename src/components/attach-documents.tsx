@@ -16,7 +16,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { ACCEPTED_FILES, storeFile, type StoredFile } from "@/app/(app)/add/upload-file";
+import { storeFile, type StoredFile } from "@/app/(app)/add/upload-file";
+import { ACCEPTED_FILES } from "@/lib/upload-types";
 import { attachDocuments, type AttachInput } from "@/lib/record-actions";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 

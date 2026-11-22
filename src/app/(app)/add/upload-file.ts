@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { PHOTOS_NOTE, uploadAllowed } from "@/lib/upload-types";
 import { registerUpload, type RegisterUploadResult } from "./actions";
 
 // Browsers often leave File.type empty for HEIC and .eml; the bucket only accepts listed types.
@@ -13,14 +14,7 @@ const typesByExtension: Record<string, string> = {
   eml: "message/rfc822",
 };
 
-/** What the file picker accepts: PDFs, photos and saved emails. */
-export const ACCEPTED_FILES = ".pdf,.eml,message/rfc822,image/*";
-/** The demo takes PDFs and saved emails only; photos are for the paid version. */
-export const DEMO_ACCEPTED_FILES = ".pdf,.eml,message/rfc822";
-export const PHOTOS_PAID = "Photos (JPEG, PNG) are available with the paid version of the app only.";
-
-/** Whether a demo visitor may upload this file (a PDF or a saved email). */
-export const demoAllows = (fileName: string) => /\.(pdf|eml)$/i.test(fileName);
+export { ACCEPTED_FILES } from "@/lib/upload-types";
 
 async function sha256Hex(file: File) {
   const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
@@ -42,8 +36,8 @@ export async function storeFile(
 ): Promise<{ ok: true; file: StoredFile } | { ok: false; message: string }> {
   const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
   const mimeType = typesByExtension[extension] ?? file.type;
-  if (!Object.values(typesByExtension).includes(mimeType)) {
-    return { ok: false, message: `${file.name}: only PDF, JPG, PNG, WebP, HEIC or .eml email files.` };
+  if (!uploadAllowed(file.name) || !Object.values(typesByExtension).includes(mimeType)) {
+    return { ok: false, message: `${file.name}: only PDF or .eml email files.${PHOTOS_NOTE ? ` ${PHOTOS_NOTE}` : ""}` };
   }
 
   const path = `${userId}/${crypto.randomUUID()}.${extension || "bin"}`;

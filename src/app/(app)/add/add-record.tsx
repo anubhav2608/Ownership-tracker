@@ -22,7 +22,8 @@ import { ReplacePurchaseDialog } from "@/components/replace-purchase-dialog";
 import type { ExistingPurchase } from "@/lib/purchases";
 import { createPurchase, createServiceEvent, type PurchaseInput } from "./actions";
 import { attachDocuments } from "@/lib/record-actions";
-import { ACCEPTED_FILES, DEMO_ACCEPTED_FILES, demoAllows, PHOTOS_PAID, storeFile, uploadFile } from "./upload-file";
+import { ACCEPTED_FILES, PHOTOS_NOTE, UPLOAD_TYPES, uploadAllowed } from "@/lib/upload-types";
+import { storeFile, uploadFile } from "./upload-file";
 
 type Target = { orderId: string } | { serviceEventId: string };
 
@@ -33,14 +34,11 @@ const MAX_MB = 10;
 export function AddRecord({
   initialTab,
   userId,
-  demo,
   items,
   fromImport,
 }: {
   initialTab: AddTab;
   userId: string;
-  /** A demo visitor: PDFs and emails only. */
-  demo: boolean;
   items: { id: string; name: string; isVehicle: boolean }[];
   fromImport?: FromImport;
 }) {
@@ -55,7 +53,7 @@ export function AddRecord({
         </TabsTrigger>
       </TabsList>
       <TabsContent value="upload">
-        <UploadTab userId={userId} demo={demo} />
+        <UploadTab userId={userId} />
       </TabsContent>
       <TabsContent value="manual">
         <ManualTab items={items} userId={userId} fromImport={fromImport} />
@@ -64,7 +62,7 @@ export function AddRecord({
   );
 }
 
-function UploadTab({ userId, demo }: { userId: string; demo: boolean }) {
+function UploadTab({ userId }: { userId: string }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
@@ -138,12 +136,8 @@ function UploadTab({ userId, demo }: { userId: string; demo: boolean }) {
 
   function addFiles(list: FileList | null) {
     if (!list) return;
-    let chosen = Array.from(list);
-    if (demo) {
-      const allowed = chosen.filter((f) => demoAllows(f.name));
-      if (allowed.length < chosen.length) toast.error(`Only PDF and .eml files. ${PHOTOS_PAID}`);
-      chosen = allowed;
-    }
+    const chosen = Array.from(list).filter((f) => uploadAllowed(f.name));
+    if (chosen.length < list.length) toast.error(`Only PDF and .eml files. ${PHOTOS_NOTE ?? ""}`.trim());
     const ok = chosen.filter((f) => f.size <= MAX_MB * 1024 * 1024);
     if (ok.length < chosen.length) toast.error(`Files over ${MAX_MB} MB were skipped`);
     setFiles((prev) => [...prev, ...ok]);
@@ -174,16 +168,15 @@ function UploadTab({ userId, demo }: { userId: string; demo: boolean }) {
         <FileUp className="size-8 text-muted-foreground" strokeWidth={1.5} />
         <span className="mt-3 text-sm font-medium">Drop invoices or receipts, or click to choose</span>
         <span className="mt-1 text-xs text-muted-foreground">
-          {demo ? "PDF or saved email (.eml)" : "PDF, photos, or saved emails (.eml) with their attachments"}, up to{" "}
-          {MAX_MB} MB each. Stored privately.
+          {UPLOAD_TYPES}, up to {MAX_MB} MB each. Stored privately.
         </span>
-        {demo && <span className="mt-1 text-xs text-muted-foreground">{PHOTOS_PAID}</span>}
+        {PHOTOS_NOTE && <span className="mt-1 text-xs text-muted-foreground">{PHOTOS_NOTE}</span>}
       </button>
       <input
         ref={inputRef}
         type="file"
         multiple
-        accept={demo ? DEMO_ACCEPTED_FILES : ACCEPTED_FILES}
+        accept={ACCEPTED_FILES}
         className="hidden"
         onChange={(e) => addFiles(e.target.files)}
       />
