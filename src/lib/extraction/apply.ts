@@ -32,7 +32,13 @@ export async function applyIfClear(db: Db, importId: string, outcome: ReadingOut
   // A service invoice read accurately and matched to one car (or to none): saved now.
   const service = serviceAutoSave(reading);
   if (service) {
-    const { error } = await db.rpc("auto_save_service_import", { import_id: importId, event: service.event, owner });
+    let { error } = await db.rpc("auto_save_service_import", { import_id: importId, event: service.event, owner });
+    // Before that migration is applied, a signed-in user saves it as "Confirm and save" does.
+    if (error && missingFunction(error) && !owner) {
+      ({ error } = await db.rpc("create_manual_service_event", {
+        event: { ...(service.event as Record<string, Json>), import_id: importId },
+      }));
+    }
     if (error) console.error("[imports] saving a service automatically failed:", error.code, error.message);
     return !error;
   }
